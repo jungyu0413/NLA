@@ -1,6 +1,6 @@
 import pickle
-from src.resnet import *
-from src.resnet18 import *
+from nla.resnet import *
+from nla.resnet18 import *
 
 
 

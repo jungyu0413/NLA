@@ -1,5 +1,5 @@
 import torch
-from src.utils import *
+from nla.utils import *
 from tqdm import tqdm
 import torch.nn as nn
 

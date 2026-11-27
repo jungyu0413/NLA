@@ -131,7 +131,7 @@ All methods use a ResNet-18 backbone pre-trained on MS-Celeb-1M. Numbers are tak
 
 ```bash
 git clone https://github.com/jungyu0413/NLA.git && cd NLA
-pip install torch torchvision numpy pandas opencv-python tqdm wandb
+pip install -r requirements.txt
 ```
 
 Training logs are sent to [Weights & Biases](https://wandb.ai). Run `wandb login` first, or set `WANDB_MODE=offline`
@@ -140,7 +140,7 @@ to log locally.
 **Pre-trained backbone.** NLA starts from a ResNet-18 pre-trained on MS-Celeb-1M (`resnet18_msceleb.pth`), the same
 backbone used by RUL and EAC. Download it from the
 [RUL repository](https://github.com/zyh-uaiaaaa/Relative-Uncertainty-Learning#pretrained-backbone-model), then point
-the path in [`src/model.py` line 15](src/model.py#L15) to the file.
+the path in [`nla/model.py` line 15](nla/model.py#L15) to the file.
 
 **Dataset.** Download [RAF-DB](http://www.whdeng.cn/RAF/model1.html) (basic emotions) and keep the official layout:
 
@@ -154,27 +154,26 @@ raf-basic/
 
 ## 🔥 Training
 
-`main_rafdb.py` trains NLA and evaluates on the RAF-DB test split after every epoch. Set the GPU id in
-[`main_rafdb.py` line 3](main_rafdb.py#L3), then run:
+`scripts/train.py` trains NLA and evaluates on the RAF-DB test split after every epoch. Set the GPU id in
+[`scripts/train.py` line 3](scripts/train.py#L3), then run:
 
 ```bash
-python main_rafdb.py \
+python scripts/train.py \
   --dataset_path raf-basic \
-  --label_path raf-basic/EmoLabel/list_patition_label.txt \
-  --output outputs
+  --label_path raf-basic/EmoLabel/list_patition_label.txt
 ```
 
 The defaults follow the paper: batch size 32, Adam with learning rate 1e-4 and weight decay 1e-4, ExponentialLR
 (γ = 0.9), and 60 epochs. `--exp_name` selects the objective (`NAW_NLA` is the full method; `NAW_L1`, `NAW_CAM`,
 `L1`, `CAM` and `JSD` are the ablations), and `--noise` / `--imbalanced` with `--noise_name` / `--imbalanced_name`
-reproduce the label-noise and class-imbalance experiments. Two checkpoints are saved to `outputs/rafdb/NAW_NLA/`:
-`best.pth` (best overall accuracy) and `best_mean.pth` (best mean accuracy).
+reproduce the label-noise and class-imbalance experiments. Two checkpoints are saved to `weights/rafdb/NAW_NLA/`
+(`--output`, default `./weights`): `best.pth` (best overall accuracy) and `best_mean.pth` (best mean accuracy).
 
 <br>
 
 ## 🚀 Evaluation
 
-Test accuracy (overall and mean) is reported after every epoch through [`src/test.py`](src/test.py). Our trained
+Test accuracy (overall and mean) is reported after every epoch through [`nla/test.py`](nla/test.py). Our trained
 checkpoints are available on
 [Google Drive](https://drive.google.com/file/d/12NY75DwMUnXFbRYDQso4eXIxLAV2PP63/view?usp=drive_link).
 
@@ -187,15 +186,17 @@ checkpoints are available on
 
 ```
 NLA/
-├── main_rafdb.py         # train and evaluate on RAF-DB
-├── src/
+├── nla/
 │   ├── dataset.py        # RAF-DB loader, label-noise and class-imbalance variants
 │   ├── model.py          # ResNet-18 backbone (resnet.py, resnet18.py) with the classification head
 │   ├── loss.py           # Noise-aware Adaptive Weighting and consistency regularization
 │   ├── train.py, test.py # training and evaluation loops
 │   └── utils.py
+├── scripts/              # train.py (train and evaluate on RAF-DB)
+├── weights/              # checkpoints (weights/README.md)
 ├── assets/               # figures
-└── docs/                 # project page
+├── docs/                 # project page
+└── requirements.txt
 ```
 
 </details>

@@ -7,13 +7,15 @@ import torch
 import torch.nn as nn
 from torchvision import transforms
 import wandb
-from src.dataset import NLA_Rafdb
-from src.model import NLA_r18
-from src.loss import * 
-from src.utils import *
-from src.resnet import *
-from src.test import *
-from src.train import *
+import sys
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from nla.dataset import NLA_Rafdb
+from nla.model import NLA_r18
+from nla.loss import * 
+from nla.utils import *
+from nla.resnet import *
+from nla.test import *
+from nla.train import *
 torch.autograd.set_detect_anomaly(True)
 
 parser = argparse.ArgumentParser()
@@ -24,7 +26,7 @@ parser.add_argument('--dataset_path', type=str, default='/workspace/NLA/imgs/RAF
 parser.add_argument('--label_path', type=str, default='/workspace/NLA/imgs/list_patition_label.txt', help='label_path')
 parser.add_argument('--num_classes', type=int, default=7)
 parser.add_argument('--feature_embedding', type=int, default=512)
-parser.add_argument('--output', default="/workspace/NLA/AAAI", type=str, help="output dir")
+parser.add_argument('--output', default="./weights", type=str, help="output dir")
 parser.add_argument('--batch_size', type=int, default=32, help='batch_size')
 parser.add_argument('--lr', type=float, default=0.0001, help='lr')
 parser.add_argument('--workers', type=int, default=4, help='number of workers')

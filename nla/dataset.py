@@ -5,7 +5,7 @@ import torch.utils.data as data
 import pandas as pd
 import random
 from torchvision import transforms
-from src.utils import *
+from nla.utils import *
 from torch.utils.data import Dataset
 
 
